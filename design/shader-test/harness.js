@@ -272,6 +272,86 @@ export function makeCanvas(w, h) {
   return c;
 }
 
+// deterministic PRNG so background iterations are comparable
+export function mulberry32(seed) {
+  let a = seed >>> 0;
+  return function () {
+    a |= 0; a = (a + 0x6D2B79F5) | 0;
+    let t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+// Value-noise fbm canvas, horizontally stretched for streaky cloud wisps.
+// Returns a canvas of white pixels whose alpha carries the noise (0..1),
+// so callers can tint with source-in and blend with screen.
+// Computed at half resolution and upscaled smooth — clouds are low-frequency
+// and the dither grid is coarser than one pixel anyway.
+export function makeCloudNoise(w, h, opts = {}) {
+  const seed = opts.seed ?? 7;
+  const stretchX = opts.stretchX ?? 2.6; // higher = more horizontal streaking
+  const octaves = opts.octaves ?? 4;
+  const baseCell = opts.baseCell ?? 110; // px of the coarsest noise cell (vertical ref)
+
+  const sw = Math.max(2, Math.round(w / 2));
+  const sh = Math.max(2, Math.round(h / 2));
+  const c = makeCanvas(sw, sh);
+  const ctx = c.getContext('2d');
+  const img = ctx.createImageData(sw, sh);
+  const data = img.data;
+
+  const rnd = mulberry32(seed);
+  // per-octave grids
+  const grids = [];
+  for (let o = 0; o < octaves; o++) {
+    const cellY = baseCell / Math.pow(2, o) / 2; // half-res space
+    const cellX = cellY * stretchX;
+    const gw = Math.ceil(sw / cellX) + 2;
+    const gh = Math.ceil(sh / cellY) + 2;
+    const g = new Float32Array(gw * gh);
+    for (let i = 0; i < g.length; i++) g[i] = rnd();
+    grids.push({ g, gw, cellX, cellY });
+  }
+
+  const smooth = (t) => t * t * (3 - 2 * t);
+  for (let y = 0; y < sh; y++) {
+    for (let x = 0; x < sw; x++) {
+      let v = 0, amp = 0.5, ampSum = 0;
+      for (let o = 0; o < octaves; o++) {
+        const { g, gw, cellX, cellY } = grids[o];
+        const fx = x / cellX, fy = y / cellY;
+        const x0 = Math.floor(fx), y0 = Math.floor(fy);
+        const tx = smooth(fx - x0), ty = smooth(fy - y0);
+        const i00 = y0 * gw + x0, i10 = i00 + 1, i01 = i00 + gw, i11 = i01 + 1;
+        const top = g[i00] + (g[i10] - g[i00]) * tx;
+        const bot = g[i01] + (g[i11] - g[i01]) * tx;
+        v += (top + (bot - top) * ty) * amp;
+        ampSum += amp;
+        amp *= 0.55;
+      }
+      v /= ampSum;
+      // shape: hollow out the weak midrange so clouds form discrete islands
+      const threshold = opts.threshold ?? 0.32;
+      const gamma = opts.gamma ?? 1.35;
+      v = Math.max(0, (v - threshold) / (1 - threshold));
+      v = Math.pow(v, gamma);
+      const idx = (y * sw + x) * 4;
+      data[idx] = 255; data[idx + 1] = 255; data[idx + 2] = 255;
+      data[idx + 3] = Math.round(Math.min(1, v) * 255);
+    }
+  }
+  ctx.putImageData(img, 0, 0);
+
+  // upscale to requested size with smoothing
+  const out = makeCanvas(w, h);
+  const octx = out.getContext('2d');
+  octx.imageSmoothingEnabled = true;
+  octx.imageSmoothingQuality = 'high';
+  octx.drawImage(c, 0, 0, w, h);
+  return out;
+}
+
 window.harness = {
   drawBubbleMask,
   drawBubbleRim,
@@ -282,6 +362,8 @@ window.harness = {
   renderLiquidMetal,
   renderDither,
   makeCanvas,
+  makeCloudNoise,
+  mulberry32,
   loadImage,
   hexToVec4,
   ready: false,

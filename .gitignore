@@ -1,1 +1,7 @@
 /target
+__pycache__/
+
+# design pipeline artifacts
+/design/banner/
+/design/shader-test/node_modules/
+/design/shader-test/out/

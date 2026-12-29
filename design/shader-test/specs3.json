@@ -1,0 +1,28 @@
+[
+  {
+    "name": "a-center",
+    "spec": {
+      "width": 2560, "height": 800,
+      "bubbleHeight": 470, "bubbleX": 0.5, "bubbleY": 0.70,
+      "metal": { "colorTint": "#777777", "softness": 0.25, "repetition": 1.8, "contour": 0.55, "distortion": 0.12, "shiftRed": 0, "shiftBlue": 0, "angle": 70 },
+      "dither": { "pxSize": 6, "colorSteps": 3, "type": 3 },
+      "starPlacements": [ { "x": 0.345, "y": 0.44, "size": 0.15 }, { "x": 0.655, "y": 0.40, "size": 0.11 } ],
+      "fontFamily": "Space Grotesk", "fontWeight": 700, "fontPx": 200,
+      "typeX": 0.5, "typeY": 0.235,
+      "caption": "the moderator's chat client", "captionOffset": 72
+    }
+  },
+  {
+    "name": "b-left",
+    "spec": {
+      "width": 2560, "height": 800,
+      "bubbleHeight": 560, "bubbleX": 0.265, "bubbleY": 0.52, "glowX": 680,
+      "metal": { "colorTint": "#777777", "softness": 0.25, "repetition": 1.8, "contour": 0.55, "distortion": 0.12, "shiftRed": 0, "shiftBlue": 0, "angle": 70 },
+      "dither": { "pxSize": 6, "colorSteps": 3, "type": 3 },
+      "starPlacements": [ { "x": 0.455, "y": 0.20, "size": 0.13 }, { "x": 0.095, "y": 0.76, "size": 0.10 } ],
+      "fontFamily": "Space Grotesk", "fontWeight": 700, "fontPx": 240,
+      "typeX": 0.67, "typeY": 0.47,
+      "caption": "the moderator's chat client", "captionOffset": 76
+    }
+  }
+]

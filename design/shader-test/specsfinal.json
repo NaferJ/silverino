@@ -1,0 +1,15 @@
+[
+  {
+    "name": "social-final",
+    "spec": {
+      "width": 1280, "height": 640,
+      "bubbleHeight": 330, "bubbleX": 0.5, "bubbleY": 0.72, "glowRadius": 620,
+      "metal": { "colorTint": "#eeeeee", "softness": 0.25, "repetition": 2.0, "contour": 0.55, "distortion": 0.12, "shiftRed": 0, "shiftBlue": 0, "angle": 70, "frame": 0 },
+      "dither": { "pxSize": 4, "colorSteps": 4, "type": 3 },
+      "starPlacements": [ { "x": 0.36, "y": 0.47, "size": 0.10 }, { "x": 0.645, "y": 0.45, "size": 0.075 } ],
+      "fontFamily": "Space Grotesk", "fontWeight": 700, "fontPx": 130,
+      "typeX": 0.5, "typeY": 0.27,
+      "glowStrength": 0.10
+    }
+  }
+]

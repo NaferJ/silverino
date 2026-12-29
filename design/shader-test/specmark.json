@@ -1,0 +1,14 @@
+[
+  {
+    "name": "mark",
+    "spec": {
+      "width": 1024, "height": 1024,
+      "bubbleHeight": 700, "bubbleX": 0.5, "bubbleY": 0.48, "glowRadius": 900,
+      "metal": { "colorTint": "#eeeeee", "softness": 0.25, "repetition": 2.0, "contour": 0.55, "distortion": 0.12, "shiftRed": 0, "shiftBlue": 0, "angle": 70, "frame": 0 },
+      "dither": { "pxSize": 6, "colorSteps": 4, "type": 3 },
+      "starPlacements": [ { "x": 0.78, "y": 0.22, "size": 0.12 } ],
+      "type": false,
+      "glowStrength": 0.10
+    }
+  }
+]

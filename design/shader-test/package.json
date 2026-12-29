@@ -1,0 +1,9 @@
+{
+  "name": "silverino-shader-test",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@paper-design/shaders": "0.0.84",
+    "puppeteer": "^24.0.0"
+  }
+}

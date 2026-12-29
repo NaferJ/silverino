@@ -1,0 +1,40 @@
+[
+  {
+    "name": "a-center",
+    "spec": {
+      "width": 2560, "height": 800,
+      "bubbleHeight": 500, "bubbleX": 0.5, "bubbleY": 0.68,
+      "metal": { "colorTint": "#5a5a5a", "softness": 0.3, "repetition": 2.0, "contour": 0.7, "distortion": 0.15, "shiftRed": 0, "shiftBlue": 0, "angle": 70 },
+      "dither": { "pxSize": 6, "colorSteps": 3, "type": 3 },
+      "starPlacements": [ { "x": 0.335, "y": 0.42, "size": 0.13 }, { "x": 0.665, "y": 0.40, "size": 0.09 }, { "x": 0.715, "y": 0.78, "size": 0.06 } ],
+      "fontFamily": "Space Grotesk", "fontWeight": 700, "fontPx": 200,
+      "typeX": 0.5, "typeY": 0.235,
+      "caption": "the moderator's chat client", "captionOffset": 72
+    }
+  },
+  {
+    "name": "b-left",
+    "spec": {
+      "width": 2560, "height": 800,
+      "bubbleHeight": 640, "bubbleX": 0.27, "bubbleY": 0.5, "glowX": 690,
+      "metal": { "colorTint": "#5a5a5a", "softness": 0.3, "repetition": 2.0, "contour": 0.7, "distortion": 0.15, "shiftRed": 0, "shiftBlue": 0, "angle": 70 },
+      "dither": { "pxSize": 6, "colorSteps": 3, "type": 3 },
+      "starPlacements": [ { "x": 0.46, "y": 0.22, "size": 0.11 }, { "x": 0.10, "y": 0.78, "size": 0.08 } ],
+      "fontFamily": "Space Grotesk", "fontWeight": 700, "fontPx": 240,
+      "typeX": 0.67, "typeY": 0.47,
+      "caption": "the moderator's chat client", "captionOffset": 76
+    }
+  },
+  {
+    "name": "c-center-nocap",
+    "spec": {
+      "width": 2560, "height": 800,
+      "bubbleHeight": 520, "bubbleX": 0.5, "bubbleY": 0.68,
+      "metal": { "colorTint": "#5a5a5a", "softness": 0.3, "repetition": 2.0, "contour": 0.7, "distortion": 0.15, "shiftRed": 0, "shiftBlue": 0, "angle": 70 },
+      "dither": { "pxSize": 7, "colorSteps": 4, "type": 4 },
+      "starPlacements": [ { "x": 0.335, "y": 0.42, "size": 0.13 }, { "x": 0.665, "y": 0.40, "size": 0.09 }, { "x": 0.715, "y": 0.78, "size": 0.06 } ],
+      "fontFamily": "Space Grotesk", "fontWeight": 700, "fontPx": 200,
+      "typeX": 0.5, "typeY": 0.24
+    }
+  }
+]

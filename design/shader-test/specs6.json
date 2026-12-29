@@ -1,0 +1,44 @@
+[
+  {
+    "name": "final-banner",
+    "spec": {
+      "width": 2560, "height": 800,
+      "bubbleHeight": 560, "bubbleX": 0.265, "bubbleY": 0.52, "glowX": 680,
+      "metal": { "colorTint": "#eeeeee", "softness": 0.25, "repetition": 2.0, "contour": 0.55, "distortion": 0.12, "shiftRed": 0, "shiftBlue": 0, "angle": 70, "frame": 0 },
+      "dither": { "pxSize": 6, "colorSteps": 4, "type": 3 },
+      "starPlacements": [ { "x": 0.455, "y": 0.20, "size": 0.12 }, { "x": 0.095, "y": 0.74, "size": 0.09 } ],
+      "fontFamily": "Space Grotesk", "fontWeight": 700, "fontPx": 240,
+      "typeX": 0.67, "typeY": 0.45,
+      "caption": "the moderator's chat client", "captionOffset": 92,
+      "glowStrength": 0.10
+    }
+  },
+  {
+    "name": "final-center",
+    "spec": {
+      "width": 2560, "height": 800,
+      "bubbleHeight": 460, "bubbleX": 0.5, "bubbleY": 0.665,
+      "metal": { "colorTint": "#eeeeee", "softness": 0.25, "repetition": 2.0, "contour": 0.55, "distortion": 0.12, "shiftRed": 0, "shiftBlue": 0, "angle": 70, "frame": 0 },
+      "dither": { "pxSize": 6, "colorSteps": 4, "type": 3 },
+      "starPlacements": [ { "x": 0.35, "y": 0.44, "size": 0.13 }, { "x": 0.652, "y": 0.42, "size": 0.095 } ],
+      "fontFamily": "Space Grotesk", "fontWeight": 700, "fontPx": 200,
+      "typeX": 0.5, "typeY": 0.235,
+      "caption": "the moderator's chat client", "captionOffset": 78,
+      "glowStrength": 0.10
+    }
+  },
+  {
+    "name": "social",
+    "spec": {
+      "width": 1280, "height": 640,
+      "bubbleHeight": 430, "bubbleX": 0.27, "bubbleY": 0.52, "glowX": 345, "glowRadius": 700,
+      "metal": { "colorTint": "#eeeeee", "softness": 0.25, "repetition": 2.0, "contour": 0.55, "distortion": 0.12, "shiftRed": 0, "shiftBlue": 0, "angle": 70, "frame": 0 },
+      "dither": { "pxSize": 4, "colorSteps": 4, "type": 3 },
+      "starPlacements": [ { "x": 0.47, "y": 0.18, "size": 0.11 }, { "x": 0.08, "y": 0.76, "size": 0.085 } ],
+      "fontFamily": "Space Grotesk", "fontWeight": 700, "fontPx": 150,
+      "typeX": 0.68, "typeY": 0.46,
+      "caption": "the moderator's chat client", "captionOffset": 58,
+      "glowStrength": 0.10
+    }
+  }
+]

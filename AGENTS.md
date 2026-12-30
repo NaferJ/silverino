@@ -18,6 +18,7 @@ Issue templates, the pull request template, and the security policy are inherite
 - Never work directly on `main`. One logical concern per branch.
 - Branch prefixes: `feat/`, `fix/`, `refactor/`, `chore/`, `test/`, `docs/`. Branch names embed the lowercase Linear issue id, e.g. `feat/naf-60-kick-chat-connection`.
 - Commit, push, or open a pull request only after the owner explicitly authorizes that action.
+- A pull request that changes anything visible is merged only after the owner has run that build and approved its look, animations and speed.
 
 ## Code conventions
 

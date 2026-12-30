@@ -1,5 +1,7 @@
 /target
 __pycache__/
+/recordings/
+.env
 
 # design pipeline artifacts
 /design/banner/
